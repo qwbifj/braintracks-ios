@@ -3,7 +3,7 @@ workflows:
     name: iOS unsigned IPA
     max_build_duration: 60
     environment:
-      node: 20
+      node: 20.11.1
       xcode: latest
       cocoapods: default
     scripts:
