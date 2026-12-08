@@ -10,9 +10,12 @@ import {
 import { setSound, unlockAudio, sfx } from './audio.js';
 
 const APP = document.getElementById('app');
-const CLIENT_VERSION = '1.2.2';
-const APK_URL = '/app/BrainTracks-1.2.2.apk';
+const CLIENT_VERSION = '1.2.3';
+const APK_URL = '/app/BrainTracks-1.2.3.apk';
 const IS_NATIVE_APP = typeof location !== 'undefined' && location.hostname === 'appassets.local';
+// iPad/iPhone 上不需要安卓安装包入口
+const IS_IOS = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 const state = { tab: 'train', route: { name: 'home' }, level: null, inst: null, session: null, result: null };
 
 /* ---------------- 通用 ---------------- */
@@ -186,7 +189,7 @@ function renderHome() {
     header('脑力双轨', 'BrainTracks · 成人认知训练'),
     hero,
     modes,
-    IS_NATIVE_APP ? null : h('a', {
+    IS_NATIVE_APP || IS_IOS ? null : h('a', {
       class: 'btn ghost',
       href: APK_URL,
       style: { marginTop: '12px', textDecoration: 'none', border: '1px solid var(--line2)', fontSize: '13px' },
