@@ -1,0 +1,15 @@
+{
+  "appId": "com.braintracks.app",
+  "appName": "脑力双轨",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always",
+    "scheme": "BrainTracks",
+    "backgroundColor": "#070B14"
+  },
+  "server": {
+    "allowNavigation": [
+      "211.101.233.9"
+    ]
+  }
+}

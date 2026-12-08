@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+ios-app/node_modules/
+ios-app/ios/App/Pods/
+ios-app/ios/App/build/
+ios-app/ios/App/App/public/
+ios-app/ios/App/App.xcworkspace/xcuserdata/
+ios-app/ios/App/App.xcodeproj/xcuserdata/
+
+# 交付物与临时文件
+dist/
+shots/
+data/
+build.log
+bt-deploy.tar.gz
+*.apk
+*.ipa
+.env
+
+# 工具临时脚本
+tools/cmd/
+tools/_*
+
+# 系统
+.DS_Store
+Thumbs.db

@@ -1,0 +1,57 @@
+name: ios-unsigned-ipa
+
+# Build an unsigned IPA on a GitHub-hosted macOS runner.
+# Trigger manually from the Actions tab (or via API), then download the artifact.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: ios-app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install npm deps
+        run: npm install --no-audit --no-fund
+
+      - name: Copy web assets
+        run: npx cap copy ios
+
+      - name: CocoaPods install
+        working-directory: ios-app/ios/App
+        run: pod install --repo-update
+
+      - name: Build (no code signing)
+        working-directory: ios-app/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        working-directory: ios-app/ios/App
+        run: |
+          mkdir -p build/Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app build/Payload/App.app
+          cd build && zip -qry BrainTracks-unsigned.ipa Payload
+          ls -lh BrainTracks-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrainTracks-unsigned-ipa
+          path: ios-app/ios/App/build/BrainTracks-unsigned.ipa

@@ -1,0 +1,23 @@
+[Unit]
+Description=Brain Tracks API (脑力双轨)
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=braintracks
+Group=braintracks
+WorkingDirectory=/opt/brain-tracks/server
+EnvironmentFile=/opt/brain-tracks/.env
+ExecStart=/usr/local/node24/bin/node /opt/brain-tracks/server/app.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/brain-tracks/data /opt/brain-tracks/content
+
+[Install]
+WantedBy=multi-user.target
