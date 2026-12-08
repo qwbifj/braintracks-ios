@@ -20,5 +20,15 @@ target 'App' do
 end
 
 post_install do |installer|
+  # Capacitor 6 的 podspec 仍写 13.0，这里统一抬到工程实际最低版本，
+  # 否则 Xcode 27 会报 "range of supported deployment target versions is 15.0 to ..."
+  installer.pods_project.build_configurations.each do |config|
+    config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+  end
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
+  end
   assertDeploymentTarget(installer)
 end
