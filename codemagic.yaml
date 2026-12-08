@@ -1,0 +1,44 @@
+workflows:
+  ios-unsigned:
+    name: iOS unsigned IPA
+    max_build_duration: 60
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install npm deps
+        script: |
+          cd ios-app
+          npm install --no-audit --no-fund
+      - name: Copy web assets
+        script: |
+          cd ios-app
+          npx cap copy ios
+      - name: CocoaPods install
+        script: |
+          cd ios-app/ios/App
+          pod install --repo-update
+      - name: Build (no code signing)
+        script: |
+          cd ios-app/ios/App
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package IPA
+        script: |
+          cd ios-app/ios/App
+          mkdir -p build/Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app build/Payload/App.app
+          cd build
+          zip -qry BrainTracks-unsigned.ipa Payload
+          ls -lh BrainTracks-unsigned.ipa
+    artifacts:
+      - ios-app/ios/App/build/BrainTracks-unsigned.ipa
