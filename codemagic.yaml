@@ -3,7 +3,7 @@ workflows:
     name: iOS unsigned IPA
     max_build_duration: 60
     environment:
-      node: 20.11.1
+      node: 20
       xcode: latest
       cocoapods: default
     scripts:
@@ -28,6 +28,7 @@ workflows:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
+            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
